@@ -1,0 +1,31 @@
+# ---- Virtual environment (huge; never commit) ----
+env/
+venv/
+.venv/
+
+# ---- Python caches / build ----
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# ---- OS cruft ----
+.DS_Store
+Thumbs.db
+
+# ---- Editor / IDE ----
+.vscode/
+.idea/
+*.swp
+
+# ---- Local tool settings ----
+.claude/
+
+# ---- Regenerable / redundant artifacts ----
+artifacts/figures.json
+*.zip

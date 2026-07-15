@@ -1,0 +1,35 @@
+# ============================
+# Plivo ML Assignment
+# Python: 3.12
+# CPU Only
+# ============================
+
+# Compatibility
+setuptools<81
+
+# Deep Learning
+torch>=2.4,<3
+
+# Numerical Computing
+numpy
+scipy
+pandas
+
+# Machine Learning
+scikit-learn
+
+# Audio Processing
+librosa
+soundfile
+
+# Speech Libraries
+kokoro==0.9.4
+resemblyzer==0.1.4
+
+# Performance
+numba==0.60.*
+llvmlite==0.43.*
+
+# NLP
+spacy
+en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl

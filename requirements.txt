@@ -1,0 +1,11 @@
+# Runtime (model + inference)
+numpy>=1.24
+scipy>=1.10
+scikit-learn>=1.3
+pandas>=2.0
+librosa>=0.10
+soundfile>=0.12
+joblib>=1.3
+
+# Reporting only (figures for SUMMARY.html); not used by the model
+matplotlib>=3.7
