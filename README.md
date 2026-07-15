@@ -43,7 +43,31 @@ the causality guard), `features` (feature math + hypotheses), `dataset`
 (labels→matrix), `metric` (official scorer reimpl + CV), `model` (factory +
 selection + persistence), `errors` (analysis).
 
+## Features & model (what was implemented)
+
+**40 causal features**, all computed strictly from `audio[0:pause_start]`, in
+seven hypothesis-driven groups: energy dynamics (5), pitch/declination (5),
+voicing & timing (5), spectral trailing (7), whole-turn rhythm (4), causal turn
+context (4), and a voice-quality/dynamics block (6: spectral tilt, final
+pitch-fall, energy-drop abruptness, F0-jitter creak). A within-turn *sequential*
+block was implemented, evaluated, and **removed** because it lowered
+out-of-fold AUC on every view.
+
+**Model — soft-voting ensemble** (`eot/model.py::SoftVoteEnsemble`): the mean of
+a scaled Logistic Regression and a Gradient Boosting classifier. Training is
+**duration-weighted** (long HOLD pauses up-weighted — duration used only as a
+training weight, never a feature) to match the metric's asymmetric false-cutoff
+cost. The shipped model is chosen by a **bake-off** (LR / RandomForest / GBM /
+ensemble) evaluated on the official metric over GroupKFold, with a **grid-aware,
+AUC-first** selection rule (bucket delay to the scorer's 50 ms grid, break ties
+by AUC). Trained on English + Hindi combined for cross-lingual robustness.
+
 ## Usage
+
+The model and inference path use only allowed libraries (numpy, scipy,
+scikit-learn, pandas, librosa). `matplotlib` is listed in `requirements.txt` but
+is used **only** by `scripts/make_charts.py` to render the report figures — it is
+never imported by `predict.py`, `train.py`, or the `eot/` package.
 
 ```bash
 pip install -r requirements.txt
@@ -74,5 +98,7 @@ edge ≤ `pause_start`. `pause_end` is never read in any feature (it is used onl
 as an optional training-time sample weight). Verified by `tests/test_causality.py`.
 
 ## Deliverables
-`predict.py` · `train.py` · `eot/` package · `predictions_english.csv` ·
-`predictions_hindi.csv` · `SUMMARY.html` · `RUNLOG.md` · `NOTES.md`.
+`SUMMARY.html` (technical report) · `RUNLOG.md` · `NOTES.md` · `predict.py` ·
+`train.py` · `eot/` package · `artifacts/eot_model.pkl` (shipped model) ·
+`predictions_english.csv` · `predictions_hindi.csv` · `tests/test_causality.py` ·
+`scripts/` (ablation, charts, report). Extended analysis in `SYSTEM_AND_GAPS.md`.
